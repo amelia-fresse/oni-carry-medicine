@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included\n"
+"Project-Id-Version: PersonalMedkit 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_DEFAULTS"
+msgid "Default medkit contents"
+msgstr "救急キットの初期内容"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_BEHAVIOR"
+msgid "Behavior"
+msgstr "動作"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DEFAULT_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nA Duplicant only takes this medicine when they have the illness it cures."
+msgstr "救急キットのサイド画面で変更しない限り、すべてのデュプリカントが持ち歩く数量です。\nデュプリカントは、治療できる病気にかかっている時にのみこの薬を使います。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BOOSTER_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nBoosters are taken again as soon as their effect wears off, so a carried booster keeps its effect up all the time and uses stock faster."
+msgstr "救急キットのサイド画面で変更しない限り、すべてのデュプリカントが持ち歩く数量です。\nブースターは効果が切れるとすぐに再び使用されるため、持ち歩いているブースターは効果を常に維持し、在庫をより速く消費します。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICCURE.NAME"
+msgid "Curative Tablets"
+msgstr "治療錠"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.ANTIHISTAMINE.NAME"
+msgid "Allergy Medication"
+msgstr "アレルギー薬"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICBOOSTER.NAME"
+msgid "Vitamin Chews"
+msgstr "ビタミンチュアブル"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.INTERMEDIATEBOOSTER.NAME"
+msgid "Immuno Boosters"
+msgstr "免疫ブースター"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICRADPILL.NAME"
+msgid "Rad Pills"
+msgstr "放射線防護錠"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.NAME"
+msgid "Medicine from other mods"
+msgstr "他の Mod の薬"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.TOOLTIP"
+msgid "Default for any other self-administered medicine, such as medicine added by other mods."
+msgstr "他の Mod で追加された薬など、自分で服用するその他すべての薬の初期設定です。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.NAME"
+msgid "Restock only during Downtime"
+msgstr "自由時間にのみ補充"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.TOOLTIP"
+msgid "When on, Duplicants refill their medkit only in Downtime schedule blocks.\nWhen off, they refill it whenever they are short, as a personal need."
+msgstr "有効にすると、デュプリカントは自由時間のスケジュール枠でのみ救急キットを補充します。\n無効にすると、不足した時にいつでも個人的な欲求として補充します。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.NAME"
+msgid "Show medkit status"
+msgstr "救急キットの状態を表示"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.TOOLTIP"
+msgid "Show what each Duplicant carries in their status list."
+msgstr "各デュプリカントが持ち歩いているものをステータス一覧に表示します。"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.NAME"
+msgid "Restock Medkit"
+msgstr "救急キットを補充"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.STATUS"
+msgid "Restocking medkit"
+msgstr "救急キットを補充中"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.TOOLTIP"
+msgid "This Duplicant is refilling their personal medkit"
+msgstr "このデュプリカントは個人用の救急キットを補充しています"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_USABLE_CARRIED"
+msgid "Has no usable medicine in medkit"
+msgstr "救急キットに使用できる薬がありません"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_RESTOCK_SOURCE"
+msgid "No reachable medicine to restock with"
+msgstr "補充に使える薬が手の届く範囲にありません"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.IS_RESTOCK_TIME"
+msgid "Not restocking time"
+msgstr "補充の時間ではありません"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.USES_CARRIED"
+msgid "Uses the same medicine from their medkit"
+msgstr "救急キットから同じ薬を使用します"
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.NAME"
+msgid "Medkit: {Contents}"
+msgstr "救急キット: {Contents}"
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.TOOLTIP"
+msgid "This Duplicant carries {Contents} and takes it on the spot when needed"
+msgstr "このデュプリカントは {Contents} を持ち歩き、必要な時にその場で使用します"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.TITLE"
+msgid "Personal Medkit"
+msgstr "個人用救急キット"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.SUMMARY"
+msgid "{0} carries: {1}"
+msgstr "{0} の持ち物: {1}"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.EMPTY"
+msgid "nothing"
+msgstr "なし"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.COUNT_TOOLTIP"
+msgid "Carried / wanted"
+msgstr "所持数 / 希望数"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.LESS_TOOLTIP"
+msgid "Carry one fewer"
+msgstr "持ち歩く数を1つ減らす"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.MORE_TOOLTIP"
+msgid "Carry one more"
+msgstr "持ち歩く数を1つ増やす"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.NAME_TOOLTIP"
+msgid "* marks a quantity changed from the default set in the mod options"
+msgstr "* は Mod オプションの初期設定から変更された数量を示します"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN"
+msgid "(forbidden)"
+msgstr "(禁止)"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN_TOOLTIP"
+msgid "This medicine is forbidden for this Duplicant on the Consumables screen, so it is neither carried nor taken"
+msgstr "この薬は消耗品画面でこのデュプリカントには禁止されているため、持ち歩かれず、使用もされません"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS"
+msgid "Use defaults"
+msgstr "初期設定を使用"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS_TOOLTIP"
+msgid "Reset every quantity to the defaults from the mod options"
+msgstr "すべての数量を Mod オプションの初期設定に戻します"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP"
+msgid "Drop medkit"
+msgstr "救急キットを置く"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP_TOOLTIP"
+msgid "Drop everything in the medkit on the floor.\nAnything still wanted is picked up again at the next restock."
+msgstr "救急キットの中身をすべて床に置きます。\nまだ必要なものは、次の補充時に再び取られます。"

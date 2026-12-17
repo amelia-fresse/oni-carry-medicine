@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included\n"
+"Project-Id-Version: PersonalMedkit 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_DEFAULTS"
+msgid "Default medkit contents"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_BEHAVIOR"
+msgid "Behavior"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DEFAULT_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nA Duplicant only takes this medicine when they have the illness it cures."
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BOOSTER_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nBoosters are taken again as soon as their effect wears off, so a carried booster keeps its effect up all the time and uses stock faster."
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICCURE.NAME"
+msgid "Curative Tablets"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.ANTIHISTAMINE.NAME"
+msgid "Allergy Medication"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICBOOSTER.NAME"
+msgid "Vitamin Chews"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.INTERMEDIATEBOOSTER.NAME"
+msgid "Immuno Boosters"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICRADPILL.NAME"
+msgid "Rad Pills"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.NAME"
+msgid "Medicine from other mods"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.TOOLTIP"
+msgid "Default for any other self-administered medicine, such as medicine added by other mods."
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.NAME"
+msgid "Restock only during Downtime"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.TOOLTIP"
+msgid "When on, Duplicants refill their medkit only in Downtime schedule blocks.\nWhen off, they refill it whenever they are short, as a personal need."
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.NAME"
+msgid "Show medkit status"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.TOOLTIP"
+msgid "Show what each Duplicant carries in their status list."
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.NAME"
+msgid "Restock Medkit"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.STATUS"
+msgid "Restocking medkit"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.TOOLTIP"
+msgid "This Duplicant is refilling their personal medkit"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_USABLE_CARRIED"
+msgid "Has no usable medicine in medkit"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_RESTOCK_SOURCE"
+msgid "No reachable medicine to restock with"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.IS_RESTOCK_TIME"
+msgid "Not restocking time"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.USES_CARRIED"
+msgid "Uses the same medicine from their medkit"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.NAME"
+msgid "Medkit: {Contents}"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.TOOLTIP"
+msgid "This Duplicant carries {Contents} and takes it on the spot when needed"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.TITLE"
+msgid "Personal Medkit"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.SUMMARY"
+msgid "{0} carries: {1}"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.EMPTY"
+msgid "nothing"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.COUNT_TOOLTIP"
+msgid "Carried / wanted"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.LESS_TOOLTIP"
+msgid "Carry one fewer"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.MORE_TOOLTIP"
+msgid "Carry one more"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.NAME_TOOLTIP"
+msgid "* marks a quantity changed from the default set in the mod options"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN"
+msgid "(forbidden)"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN_TOOLTIP"
+msgid "This medicine is forbidden for this Duplicant on the Consumables screen, so it is neither carried nor taken"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS"
+msgid "Use defaults"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS_TOOLTIP"
+msgid "Reset every quantity to the defaults from the mod options"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP"
+msgid "Drop medkit"
+msgstr ""
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP_TOOLTIP"
+msgid "Drop everything in the medkit on the floor.\nAnything still wanted is picked up again at the next restock."
+msgstr ""

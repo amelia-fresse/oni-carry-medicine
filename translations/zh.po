@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included\n"
+"Project-Id-Version: PersonalMedkit 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_DEFAULTS"
+msgid "Default medkit contents"
+msgstr "急救包默认内容"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_BEHAVIOR"
+msgid "Behavior"
+msgstr "行为"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DEFAULT_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nA Duplicant only takes this medicine when they have the illness it cures."
+msgstr "除非在复制人的急救包侧边栏中修改，否则每个复制人携带的数量。\n复制人只会在患上该药物可治疗的疾病时服用它。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BOOSTER_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nBoosters are taken again as soon as their effect wears off, so a carried booster keeps its effect up all the time and uses stock faster."
+msgstr "除非在复制人的急救包侧边栏中修改，否则每个复制人携带的数量。\n增幅块在效果消退后会被再次服用，因此随身携带的增幅块会一直保持效果，并更快消耗库存。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICCURE.NAME"
+msgid "Curative Tablets"
+msgstr "治疗药片"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.ANTIHISTAMINE.NAME"
+msgid "Allergy Medication"
+msgstr "抗敏药"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICBOOSTER.NAME"
+msgid "Vitamin Chews"
+msgstr "维生素咀嚼胶囊"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.INTERMEDIATEBOOSTER.NAME"
+msgid "Immuno Boosters"
+msgstr "免疫增补剂"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICRADPILL.NAME"
+msgid "Rad Pills"
+msgstr "辐射药丸"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.NAME"
+msgid "Medicine from other mods"
+msgstr "其他模组的药物"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.TOOLTIP"
+msgid "Default for any other self-administered medicine, such as medicine added by other mods."
+msgstr "其他任何自行服用的药物的默认设置，例如其他模组添加的药物。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.NAME"
+msgid "Restock only during Downtime"
+msgstr "仅在休闲时间补充"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.TOOLTIP"
+msgid "When on, Duplicants refill their medkit only in Downtime schedule blocks.\nWhen off, they refill it whenever they are short, as a personal need."
+msgstr "开启时，复制人只会在日程表的休闲时间段补充急救包。\n关闭时，只要数量不足就会补充，作为个人需求。"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.NAME"
+msgid "Show medkit status"
+msgstr "显示急救包状态"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.TOOLTIP"
+msgid "Show what each Duplicant carries in their status list."
+msgstr "在状态列表中显示每个复制人携带的物品。"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.NAME"
+msgid "Restock Medkit"
+msgstr "补充急救包"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.STATUS"
+msgid "Restocking medkit"
+msgstr "正在补充急救包"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.TOOLTIP"
+msgid "This Duplicant is refilling their personal medkit"
+msgstr "该复制人正在补充个人急救包"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_USABLE_CARRIED"
+msgid "Has no usable medicine in medkit"
+msgstr "急救包中没有可用的药物"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_RESTOCK_SOURCE"
+msgid "No reachable medicine to restock with"
+msgstr "没有可够到的药物用于补充"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.IS_RESTOCK_TIME"
+msgid "Not restocking time"
+msgstr "不是补充时间"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.USES_CARRIED"
+msgid "Uses the same medicine from their medkit"
+msgstr "使用急救包中的同一种药物"
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.NAME"
+msgid "Medkit: {Contents}"
+msgstr "急救包：{Contents}"
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.TOOLTIP"
+msgid "This Duplicant carries {Contents} and takes it on the spot when needed"
+msgstr "该复制人携带{Contents}，需要时会立即服用"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.TITLE"
+msgid "Personal Medkit"
+msgstr "个人急救包"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.SUMMARY"
+msgid "{0} carries: {1}"
+msgstr "{0}携带：{1}"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.EMPTY"
+msgid "nothing"
+msgstr "无"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.COUNT_TOOLTIP"
+msgid "Carried / wanted"
+msgstr "携带数 / 需求数"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.LESS_TOOLTIP"
+msgid "Carry one fewer"
+msgstr "少携带一个"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.MORE_TOOLTIP"
+msgid "Carry one more"
+msgstr "多携带一个"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.NAME_TOOLTIP"
+msgid "* marks a quantity changed from the default set in the mod options"
+msgstr "* 表示数量已从模组选项中的默认设置更改"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN"
+msgid "(forbidden)"
+msgstr "（禁止）"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN_TOOLTIP"
+msgid "This medicine is forbidden for this Duplicant on the Consumables screen, so it is neither carried nor taken"
+msgstr "该药物在消耗品界面中对该复制人被禁止，因此既不会携带，也不会服用"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS"
+msgid "Use defaults"
+msgstr "使用默认值"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS_TOOLTIP"
+msgid "Reset every quantity to the defaults from the mod options"
+msgstr "将每个数量重置为模组选项中的默认值"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP"
+msgid "Drop medkit"
+msgstr "丢弃急救包"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP_TOOLTIP"
+msgid "Drop everything in the medkit on the floor.\nAnything still wanted is picked up again at the next restock."
+msgstr "将急救包中的所有物品丢在地上。\n仍需要的物品会在下次补充时重新拾取。"

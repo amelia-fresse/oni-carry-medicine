@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"Application: Oxygen Not Included\n"
+"Project-Id-Version: PersonalMedkit 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_DEFAULTS"
+msgid "Default medkit contents"
+msgstr "Conteúdo padrão do kit médico"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.CATEGORY_BEHAVIOR"
+msgid "Behavior"
+msgstr "Comportamento"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DEFAULT_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nA Duplicant only takes this medicine when they have the illness it cures."
+msgstr "Quantas unidades cada Duplicante carrega, a menos que sejam alteradas na tela lateral do kit médico dele.\nUm Duplicante só usa este medicamento quando tem a doença que ele cura."
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BOOSTER_TOOLTIP"
+msgid "How many units every Duplicant carries unless changed on their medkit side screen.\nBoosters are taken again as soon as their effect wears off, so a carried booster keeps its effect up all the time and uses stock faster."
+msgstr "Quantas unidades cada Duplicante carrega, a menos que sejam alteradas na tela lateral do kit médico dele.\nOs impulsionadores são usados de novo assim que o efeito passa, então um impulsionador carregado mantém o efeito ativo o tempo todo e consome o estoque mais rápido."
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICCURE.NAME"
+msgid "Curative Tablets"
+msgstr "Comprimidos curativos"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.ANTIHISTAMINE.NAME"
+msgid "Allergy Medication"
+msgstr "Medicamento para alergia"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICBOOSTER.NAME"
+msgid "Vitamin Chews"
+msgstr "Mastigáveis de vitaminas"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.INTERMEDIATEBOOSTER.NAME"
+msgid "Immuno Boosters"
+msgstr "Impulsionadores imunológicos"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.BASICRADPILL.NAME"
+msgid "Rad Pills"
+msgstr "Pílulas antirradiação"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.NAME"
+msgid "Medicine from other mods"
+msgstr "Medicamentos de outros mods"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.OTHER.TOOLTIP"
+msgid "Default for any other self-administered medicine, such as medicine added by other mods."
+msgstr "Padrão para qualquer outro medicamento de autoadministração, como medicamentos adicionados por outros mods."
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.NAME"
+msgid "Restock only during Downtime"
+msgstr "Reabastecer apenas no tempo livre"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.DOWNTIMEONLY.TOOLTIP"
+msgid "When on, Duplicants refill their medkit only in Downtime schedule blocks.\nWhen off, they refill it whenever they are short, as a personal need."
+msgstr "Quando ativado, os Duplicantes reabastecem o kit médico apenas nos blocos de tempo livre da programação.\nQuando desativado, eles reabastecem sempre que estiver faltando, como uma necessidade pessoal."
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.NAME"
+msgid "Show medkit status"
+msgstr "Mostrar status do kit médico"
+
+msgctxt "PersonalMedkit.STRINGS.OPTIONS.SHOWSTATUS.TOOLTIP"
+msgid "Show what each Duplicant carries in their status list."
+msgstr "Mostra o que cada Duplicante carrega na lista de status dele."
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.NAME"
+msgid "Restock Medkit"
+msgstr "Reabastecer kit médico"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.STATUS"
+msgid "Restocking medkit"
+msgstr "Reabastecendo kit médico"
+
+msgctxt "PersonalMedkit.STRINGS.CHORES.RESTOCK.TOOLTIP"
+msgid "This Duplicant is refilling their personal medkit"
+msgstr "Este Duplicante está reabastecendo o kit médico pessoal"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_USABLE_CARRIED"
+msgid "Has no usable medicine in medkit"
+msgstr "Não tem medicamento utilizável no kit médico"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.HAS_RESTOCK_SOURCE"
+msgid "No reachable medicine to restock with"
+msgstr "Nenhum medicamento acessível para reabastecer"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.IS_RESTOCK_TIME"
+msgid "Not restocking time"
+msgstr "Não é hora de reabastecer"
+
+msgctxt "PersonalMedkit.STRINGS.PRECONDITIONS.USES_CARRIED"
+msgid "Uses the same medicine from their medkit"
+msgstr "Usa o mesmo medicamento do kit médico"
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.NAME"
+msgid "Medkit: {Contents}"
+msgstr "Kit médico: {Contents}"
+
+msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.TOOLTIP"
+msgid "This Duplicant carries {Contents} and takes it on the spot when needed"
+msgstr "Este Duplicante carrega {Contents} e toma na hora que for preciso"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.TITLE"
+msgid "Personal Medkit"
+msgstr "Kit médico pessoal"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.SUMMARY"
+msgid "{0} carries: {1}"
+msgstr "{0} carrega: {1}"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.EMPTY"
+msgid "nothing"
+msgstr "nada"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.COUNT_TOOLTIP"
+msgid "Carried / wanted"
+msgstr "Carregados / desejados"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.LESS_TOOLTIP"
+msgid "Carry one fewer"
+msgstr "Carregar um a menos"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.MORE_TOOLTIP"
+msgid "Carry one more"
+msgstr "Carregar um a mais"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.NAME_TOOLTIP"
+msgid "* marks a quantity changed from the default set in the mod options"
+msgstr "* marca uma quantidade alterada em relação ao padrão das opções do mod"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN"
+msgid "(forbidden)"
+msgstr "(proibido)"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.FORBIDDEN_TOOLTIP"
+msgid "This medicine is forbidden for this Duplicant on the Consumables screen, so it is neither carried nor taken"
+msgstr "Este medicamento é proibido para este Duplicante na tela de Consumíveis, então não é carregado nem tomado"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS"
+msgid "Use defaults"
+msgstr "Usar padrões"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DEFAULTS_TOOLTIP"
+msgid "Reset every quantity to the defaults from the mod options"
+msgstr "Redefine todas as quantidades para os padrões das opções do mod"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP"
+msgid "Drop medkit"
+msgstr "Largar kit médico"
+
+msgctxt "PersonalMedkit.STRINGS.UI.SIDESCREEN.DROP_TOOLTIP"
+msgid "Drop everything in the medkit on the floor.\nAnything still wanted is picked up again at the next restock."
+msgstr "Larga no chão tudo o que está no kit médico.\nO que ainda for desejado é pego de novo no próximo reabastecimento."

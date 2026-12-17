@@ -6,6 +6,9 @@ spot when they need it, and refill it from colony stocks during Downtime.
 No more walking back across the asteroid with food poisoning to find a Curative Tablet, and crews
 on another planetoid (Spaced Out) can bring their own Rad Pills.
 
+> **Status: early version, not yet tested in game.** It builds against U60 (build 766861) and
+> follows the game's own code paths, but please back up your save and report problems.
+
 ## How it works
 
 - **Carrying.** Each Duplicant has a private medkit. Other Duplicants never take from it and
@@ -48,21 +51,32 @@ up permanently and uses stock faster. That is why they default to 0.
 
 ### Rockets, death, and saves
 
+These follow the game's own mechanisms and are designed to work this way:
+
 - **Rockets.** Duplicants keep their medkit in rocket interiors (Spaced Out) and when stored in a
   Command Capsule or a drop module, and restock from whatever world they are on.
 - **Death.** A Duplicant who dies drops their medkit at the body.
-- **Adding the mod** to an existing save is safe: everyone starts with an empty medkit.
-- **Removing the mod** is safe, but **medicine still in medkits is lost**. Use *Drop medkit*
-  on each Duplicant first if you want to keep it.
+- **Adding the mod** to an existing save: everyone starts with an empty medkit.
+- **Removing the mod:** the save loads without the medkits, so **medicine still in medkits is
+  lost**. Use *Drop medkit* on each Duplicant first if you want to keep it.
 
 ## Compatibility
 
-- Works with the base game and all DLCs. Bionic Duplicants get a medkit too, and use whatever
+- Meant for the base game and all DLCs. Bionic Duplicants get a medkit too, and use whatever
   medicine the base game lets them take.
 - [Better Rad Pill](https://github.com/amelia-fresse/betterradpill): carried Rad Pills follow its
   rad threshold.
 - Other mods that add conditions to taking medicine via `TakeMedicineChore` preconditions are
   **not** consulted for carried medicine.
+
+## Testing checklist
+
+1. The game starts with the mod enabled, and `Player.log` shows no `[PersonalMedkit]` or Harmony errors.
+2. A Duplicant with food poisoning and a Curative Tablet in their medkit takes exactly one, where they stand.
+3. Restocking happens only during Downtime and stops at the target quantity.
+4. Saving and reloading keeps medkits on standard and bionic Duplicants, and bionic batteries and oxygen tanks are untouched.
+5. The *Personal Medkit* panel shows on a Duplicant's Errands tab, and its buttons work.
+6. A Duplicant who dies drops their medkit; a save loads after removing the mod.
 
 ## Building
 
