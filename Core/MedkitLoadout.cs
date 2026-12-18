@@ -5,65 +5,81 @@ using UnityEngine;
 namespace PersonalMedkit
 {
     /// <summary>
-    /// Per-Duplicant medkit configuration: how many units of each medicine to carry.
-    /// Only overrides of the global defaults (mod options) are stored, so changing a default applies
-    /// to every Duplicant who was not customised.
+    /// Per-Duplicant medkit configuration: how many units of each medicine to carry, and whether to
+    /// restock only during Downtime. A Duplicant gets a copy of the colony defaults when first
+    /// seen (newly printed, or already present when the mod was added); later changes to the
+    /// defaults only affect new Duplicants, like vanilla food permissions.
     /// </summary>
     [SerializationConfig(MemberSerialization.OptIn)]
     public class MedkitLoadout : KMonoBehaviour
     {
+        public const int MaxCarried = 10;
+
         [Serialize]
-        private Dictionary<string, int> overrides = new Dictionary<string, int>();
+        private Dictionary<string, int> targets = new Dictionary<string, int>();
 
-        public System.Action OnChanged;
+        [Serialize]
+        private bool downtimeOnly = true;
 
-        public bool HasOverrides => overrides != null && overrides.Count > 0;
+        [Serialize]
+        private bool initialized;
+
+        public static int Clamp(int value) => Mathf.Clamp(value, 0, MaxCarried);
+
+        public bool DowntimeOnly
+        {
+            get => downtimeOnly;
+            set => downtimeOnly = value;
+        }
 
         public int GetTarget(Tag tag)
         {
-            if (overrides != null && overrides.TryGetValue(tag.Name, out int value))
+            if (targets != null && targets.TryGetValue(tag.Name, out int value))
                 return value;
-            return PersonalMedkitMod.Settings.DefaultFor(tag.Name);
+            // A medicine that appeared after this Duplicant was set up (e.g. from another mod).
+            return MedkitSettings.DefaultTarget(tag);
         }
-
-        public bool IsOverridden(Tag tag) => overrides != null && overrides.ContainsKey(tag.Name);
 
         public void SetTarget(Tag tag, int value)
         {
-            value = Mathf.Clamp(value, 0, MedkitOptions.MaxCarried);
-            if (overrides == null)
-                overrides = new Dictionary<string, int>();
-            if (value == PersonalMedkitMod.Settings.DefaultFor(tag.Name))
-                overrides.Remove(tag.Name);
-            else
-                overrides[tag.Name] = value;
-            OnChanged?.Invoke();
+            if (targets == null)
+                targets = new Dictionary<string, int>();
+            targets[tag.Name] = Clamp(value);
+            initialized = true;
         }
 
-        public void ResetToDefaults()
+        /// <summary>Copies the colony defaults onto this Duplicant.</summary>
+        public void ApplyDefaults()
         {
-            overrides?.Clear();
-            OnChanged?.Invoke();
+            if (targets == null)
+                targets = new Dictionary<string, int>();
+            targets.Clear();
+            foreach (var tag in MedicineCatalog.All)
+                targets[tag.Name] = MedkitSettings.DefaultTarget(tag);
+            downtimeOnly = MedkitSettings.DefaultDowntimeOnly;
+            initialized = true;
         }
 
         public void CopyFrom(MedkitLoadout other)
         {
             if (other == null || other == this)
                 return;
-            overrides = other.overrides != null
-                ? new Dictionary<string, int>(other.overrides)
-                : new Dictionary<string, int>();
-            OnChanged?.Invoke();
+            targets = other.targets != null ? new Dictionary<string, int>(other.targets) : new Dictionary<string, int>();
+            downtimeOnly = other.downtimeOnly;
+            initialized = other.initialized;
         }
 
         protected override void OnSpawn()
         {
             base.OnSpawn();
-            if (overrides == null)
-                overrides = new Dictionary<string, int>();
-            // Only live Duplicants (not stored-minion copies) react to dying.
-            if (GetComponent<MinionIdentity>() != null)
-                Subscribe((int)GameHashes.Died, OnDied);
+            if (targets == null)
+                targets = new Dictionary<string, int>();
+            // Only live Duplicants: stored-minion copies receive their settings from the Duplicant.
+            if (GetComponent<MinionIdentity>() == null)
+                return;
+            if (!initialized)
+                ApplyDefaults();
+            Subscribe((int)GameHashes.Died, OnDied);
         }
 
         /// <summary>Drops the pouch at the body right away, rather than when the corpse is buried.</summary>

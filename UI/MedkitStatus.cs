@@ -43,7 +43,7 @@ namespace PersonalMedkit
         {
             if (selectable == null || kit == null)
                 return;
-            bool show = PersonalMedkitMod.Settings.ShowStatusItem && kit.Count > 0 && !gameObject.HasTag(GameTags.Dead);
+            bool show = kit.Count > 0 && !gameObject.HasTag(GameTags.Dead);
             if (show != shown)
             {
                 selectable.ToggleStatusItem(CarryingItem, show, kit);

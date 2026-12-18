@@ -51,7 +51,8 @@ namespace PersonalMedkit
         {
             if (dupe == null || dupe.HasTag(GameTags.Dead))
                 return false;
-            if (!PersonalMedkitMod.Settings.RestockOnlyInDowntime)
+            var loadout = dupe.GetComponent<MedkitLoadout>();
+            if (loadout != null && !loadout.DowntimeOnly)
                 return true;
             var schedulable = dupe.GetComponent<Schedulable>();
             return schedulable == null || schedulable.IsAllowed(Db.Get().ScheduleBlockTypes.Recreation);

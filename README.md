@@ -18,7 +18,7 @@ on another planetoid (Spaced Out) can bring their own Rad Pills.
   the base when the same medicine is in their medkit.
 - **Restocking.** During Downtime, a Duplicant whose medkit is below its targets fetches the
   missing medicine from the closest reachable stack, then gets back to relaxing. Eating and other
-  personal needs come first. Restocking can be allowed at any time in the mod options.
+  personal needs come first. Restocking can be allowed at any time, per Duplicant.
 - **Excess.** If a target is lowered, or a medicine is forbidden, the extra medicine is dropped at
   the next Downtime and hauled back to storage as usual.
 
@@ -42,12 +42,19 @@ up permanently and uses stock faster. That is why they default to 0.
 
 ### Configuring
 
-- **Mod options** (main menu, Mods): default quantity of each medicine for every Duplicant,
-  restock only during Downtime, show the medkit status line.
-- **Per Duplicant:** select a Duplicant. The *Personal Medkit* panel at the top of the Errands
-  tab shows what they carry, with `-`/`+` buttons to change each quantity (`*` marks a change
-  from the default), *Use defaults*, and *Drop medkit*.
-- **Consumables screen:** forbidding a medicine there also stops the Duplicant carrying it.
+Everything is set in game, on the **Consumables screen**, next to the base game's permission
+checkboxes. Settings are saved with each save file. The mod has no options window.
+
+- **Kit columns:** one per medicine, after the base game's columns (scroll right if needed). Each
+  cell shows how many units that Duplicant carries. **Left-click** adds one, **right-click**
+  removes one (0 to 10).
+- **Downtime column** (Downtime icon): checked means the Duplicant restocks only during Downtime;
+  unchecked means they restock whenever their medkit runs short.
+- Like the base game's columns:
+  - the **header** cell changes every Duplicant at once;
+  - the **Default** row sets what newly printed Duplicants start with;
+  - each other row is one Duplicant.
+- Forbidding a medicine with the base game's checkbox also stops the Duplicant carrying it.
 
 ### Rockets, death, and saves
 
@@ -56,9 +63,11 @@ These follow the game's own mechanisms and are designed to work this way:
 - **Rockets.** Duplicants keep their medkit in rocket interiors (Spaced Out) and when stored in a
   Command Capsule or a drop module, and restock from whatever world they are on.
 - **Death.** A Duplicant who dies drops their medkit at the body.
-- **Adding the mod** to an existing save: everyone starts with an empty medkit.
+- **Adding the mod** to an existing save: every Duplicant gets the default quantities and fills
+  their medkit at their next Downtime.
 - **Removing the mod:** the save loads without the medkits, so **medicine still in medkits is
-  lost**. Use *Drop medkit* on each Duplicant first if you want to keep it.
+  lost**. To keep it, first right-click each Kit header down to 0. Duplicants drop their medkit at
+  their next Downtime (or at once for those not restricted to Downtime); save after that.
 
 ## Compatibility
 
@@ -75,7 +84,9 @@ These follow the game's own mechanisms and are designed to work this way:
 2. A Duplicant with food poisoning and a Curative Tablet in their medkit takes exactly one, where they stand.
 3. Restocking happens only during Downtime and stops at the target quantity.
 4. Saving and reloading keeps medkits on standard and bionic Duplicants, and bionic batteries and oxygen tanks are untouched.
-5. The *Personal Medkit* panel shows on a Duplicant's Errands tab, and its buttons work.
+5. On the Consumables screen, the Kit and Downtime columns show and are reachable, left- and
+   right-click change the values, and right-click does not close the screen. The header changes
+   everyone, and the Default row applies to a newly printed Duplicant.
 6. A Duplicant who dies drops their medkit; a save loads after removing the mod.
 
 ## Building

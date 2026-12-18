@@ -59,10 +59,4 @@ namespace PersonalMedkit
                 kit.DeleteContents();
         }
     }
-
-    [HarmonyPatch(typeof(Game), "OnPrefabInit")]
-    public static class Game_OnPrefabInit_Patch
-    {
-        public static void Postfix() => PersonalMedkitMod.ReloadSettings();
-    }
 }
