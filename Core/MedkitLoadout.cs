@@ -62,7 +62,8 @@ namespace PersonalMedkit
 
         public void CopyFrom(MedkitLoadout other)
         {
-            if (other == null || other == this)
+            // A copy stored before the mod was added has nothing to give.
+            if (other == null || other == this || !other.initialized)
                 return;
             targets = other.targets != null ? new Dictionary<string, int>(other.targets) : new Dictionary<string, int>();
             downtimeOnly = other.downtimeOnly;

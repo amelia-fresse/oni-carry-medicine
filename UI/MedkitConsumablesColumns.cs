@@ -57,13 +57,30 @@ namespace PersonalMedkit
         protected MedkitColumnBase(IConsumableUIItem item, Func<bool> revealTest)
             : base(item, null, null, null, null, null, null, null, _ => "", revealTest)
         {
-            on_load_action = Load;
+            // A throw here would break the vanilla screen every frame, so contain it.
+            on_load_action = (id, go) => Guard(() => Load(id, go));
             get_value_action = (_, __) => TableScreen.ResultValues.NotApplicable;
-            on_press_action = go => Click(go, +1);
+            on_press_action = go => Guard(() => Click(go, +1));
             on_set_action = (_, __) => { };
             sort_comparer = (_, __) => 0;
-            on_tooltip = Tooltip;
+            on_tooltip = (id, go, tip) => Guard(() => Tooltip(id, go, tip));
             on_sort_tooltip = (_, __, tip) => tip.ClearMultiStringTooltip();
+        }
+
+        private static bool errorLogged;
+
+        private static void Guard(System.Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception e)
+            {
+                if (!errorLogged)
+                    Log.Warn("Consumables screen medkit column error: " + e);
+                errorLogged = true;
+            }
         }
 
         protected abstract void Load(IAssignableIdentity identity, GameObject widget);
@@ -94,7 +111,12 @@ namespace PersonalMedkit
         private void AddRightClick(GameObject target, GameObject widget)
         {
             var handler = target.AddComponent<RightClickHandler>();
-            handler.onRightClick = () => Click(widget, -1);
+            handler.onRightClick = () => Guard(() =>
+            {
+                Click(widget, -1);
+                // Left-click already sounds through MultiToggle; right-click does not.
+                KMonoBehaviour.PlaySound(GlobalAssets.GetSound("HUD_Click_Deselect"));
+            });
         }
 
         private const string LabelName = "MedkitValue";
@@ -103,6 +125,7 @@ namespace PersonalMedkit
         private static void AddLabel(GameObject widget, TMPro.TextAlignmentOptions alignment)
         {
             var go = new GameObject(LabelName, typeof(RectTransform));
+            go.layer = widget.layer;
             go.transform.SetParent(widget.transform, false);
             go.AddComponent<LayoutElement>().ignoreLayout = true;
             var rect = go.GetComponent<RectTransform>();
@@ -303,7 +326,6 @@ namespace PersonalMedkit
                 default:
                     return;
             }
-            KMonoBehaviour.PlaySound(GlobalAssets.GetSound(delta > 0 ? "HUD_Click" : "HUD_Click_Deselect"));
             MarkDirty();
         }
 
@@ -514,9 +536,10 @@ namespace PersonalMedkit
 
     /// <summary>
     /// Vanilla only enables horizontal scrolling once 12 foods are discovered; the medkit columns
-    /// make the row wider, so enable it whenever the content overflows.
+    /// make the row wider, so enable it whenever the content overflows. Checked every frame after
+    /// layout, since vanilla's refresh_scrollers runs before widths are known.
     /// </summary>
-    [HarmonyPatch(typeof(ConsumablesTableScreen), "refresh_scrollers")]
+    [HarmonyPatch(typeof(ConsumablesTableScreen), nameof(ConsumablesTableScreen.ScreenUpdate))]
     public static class ConsumablesTableScreen_RefreshScrollers_Patch
     {
         private const string Scroller = "consumableScroller";
@@ -531,8 +554,8 @@ namespace PersonalMedkit
                     continue;
                 var viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
                 var contentRect = content.GetComponent<RectTransform>();
-                float needed = LayoutUtility.GetPreferredWidth(contentRect);
-                if (needed <= viewport.rect.width + 1f)
+                float needed = Mathf.Max(contentRect.rect.width, LayoutUtility.GetPreferredWidth(contentRect));
+                if (viewport.rect.width <= 0f || needed <= viewport.rect.width + 1f)
                     continue;
                 scrollRect.enabled = true;
                 scrollRect.horizontal = true;
