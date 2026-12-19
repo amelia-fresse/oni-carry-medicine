@@ -5,6 +5,7 @@
 #   workshop/publish.sh --dry-run                           # build, stage and write the VDF only
 #
 # VISIBILITY: 0 public, 1 friends only, 2 hidden (default), 3 unlisted.
+# CHANGENOTE: text for this upload's change note (default: workshop/changenote.bbcode).
 # The first upload creates a new Workshop item; its ID is saved to workshop/publishedfileid.txt
 # (commit that file) so later runs update the same item.
 set -euo pipefail
@@ -42,7 +43,11 @@ esc() { sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' "$1"; }
   echo "  \"visibility\" \"${VISIBILITY:-2}\""
   echo '  "title" "Personal Medkit"'
   echo "  \"description\" \"$(esc "$WS/description.bbcode")\""
-  echo "  \"changenote\" \"$(esc "$WS/changenote.bbcode")\""
+  if [[ -n "${CHANGENOTE:-}" ]]; then
+    echo "  \"changenote\" \"$(printf '%s' "$CHANGENOTE" | esc /dev/stdin)\""
+  else
+    echo "  \"changenote\" \"$(esc "$WS/changenote.bbcode")\""
+  fi
   echo '}'
 } > "$VDF"
 

@@ -79,6 +79,13 @@ These follow the game's own mechanisms and are designed to work this way:
 - Other mods that add conditions to taking medicine via `TakeMedicineChore` preconditions are
   **not** consulted for carried medicine.
 
+## My other mods
+
+- [Better Rad Pill](https://steamcommunity.com/sharedfiles/filedetails/?id=2972282656)
+  ([source](https://github.com/amelia-fresse/oni-better-rad-pill)): Duplicants only take a Rad Pill
+  once their radiation reaches a threshold you set in the Radiation Overlay, and swallow it faster.
+  It pairs nicely with this mod: carried Rad Pills are kept until they are actually needed.
+
 ## Testing checklist
 
 1. The game starts with the mod enabled, and `Player.log` shows no `[PersonalMedkit]` or Harmony errors.
