@@ -21,12 +21,9 @@ namespace PersonalMedkit
         [Serialize]
         private bool defaultDowntimeOnly = true;
 
-        /// <summary>Defaults before the player changes anything: one of each curative, no boosters
-        /// (boosters are re-taken as soon as their effect ends, which would drain stocks).</summary>
-        public static int BuiltInDefault(string id)
-        {
-            return id == BasicCureConfig.ID || id == AntihistamineConfig.ID ? 1 : 0;
-        }
+        /// <summary>Defaults before the player changes anything: nothing is carried until the
+        /// player opts in on the Consumables screen.</summary>
+        public static int BuiltInDefault(string id) => 0;
 
         public static int DefaultTarget(Tag tag)
         {

@@ -24,21 +24,22 @@ on another planetoid (Spaced Out) can bring their own Rad Pills.
 
 ### What can be carried
 
-Only medicine Duplicants take by themselves:
+Only medicine Duplicants take by themselves. Nothing is carried until you set a quantity on the
+Consumables screen:
 
-| Medicine | Default | Taken when |
-|---|---|---|
-| Curative Tablet | 1 | the Duplicant has Food Poisoning |
-| Allergy Medication | 1 | the Duplicant has an allergic reaction or a bite |
-| Vitamin Chews | 0 | its effect is not active |
-| Immuno Booster | 0 | its effect is not active |
-| Rad Pills (Spaced Out) | 0 | its effect is not active |
+| Medicine | Taken when |
+|---|---|
+| Curative Tablet | the Duplicant has Food Poisoning |
+| Allergy Medication | the Duplicant has an allergic reaction or a bite |
+| Vitamin Chews | its effect is not active |
+| Immuno Booster | its effect is not active |
+| Rad Pills (Spaced Out) | its effect is not active |
 
 Medical Packs and Serum Vials are given out at doctor stations, so they are not carried. Medicine
-added by other mods is picked up automatically (default: 0).
+added by other mods is picked up automatically.
 
 Boosters are taken again as soon as their effect wears off, so a carried booster keeps its effect
-up permanently and uses stock faster. That is why they default to 0.
+up permanently and uses stock faster.
 
 ### Configuring
 
@@ -63,8 +64,8 @@ These follow the game's own mechanisms and are designed to work this way:
 - **Rockets.** Duplicants keep their medkit in rocket interiors (Spaced Out) and when stored in a
   Command Capsule or a drop module, and restock from whatever world they are on.
 - **Death.** A Duplicant who dies drops their medkit at the body.
-- **Adding the mod** to an existing save: every Duplicant gets the default quantities and fills
-  their medkit at their next Downtime.
+- **Adding the mod** to an existing save: nothing changes until you set quantities on the
+  Consumables screen (the Default row and every existing Duplicant start at 0).
 - **Removing the mod:** the save loads without the medkits, so **medicine still in medkits is
   lost**. To keep it, first right-click each Kit header down to 0. Duplicants drop their medkit at
   their next Downtime (or at once for those not restricted to Downtime); save after that.
