@@ -515,21 +515,17 @@ namespace PersonalMedkit
     }
 
     /// <summary>
-    /// Right-click normally closes management screens (ManagementMenu.OnKeyUp). Like the
-    /// Priorities screen does for its buttons, swallow it while the mouse is over a medkit cell.
+    /// Right-click closes management screens in ManagementMenu.OnKeyUp. ManagementMenu (sort key
+    /// 21) sees input before the Consumables screen (sort key 0), so swallow the right-click there
+    /// while the mouse is over a medkit cell. The cell itself still gets the Unity pointer click.
     /// </summary>
-    [HarmonyPatch]
-    public static class ConsumablesTableScreen_RightClick_Patch
+    [HarmonyPatch(typeof(ManagementMenu), nameof(ManagementMenu.OnKeyUp))]
+    public static class ManagementMenu_OnKeyUp_Patch
     {
-        public static IEnumerable<System.Reflection.MethodBase> TargetMethods()
+        public static void Prefix(KButtonEvent e)
         {
-            yield return AccessTools.Method(typeof(KScreen), nameof(KScreen.OnKeyDown));
-            yield return AccessTools.Method(typeof(KScreen), nameof(KScreen.OnKeyUp));
-        }
-
-        public static void Prefix(KScreen __instance, KButtonEvent e)
-        {
-            if (__instance is ConsumablesTableScreen && RightClickHandler.Hovered != null && !e.Consumed && e.IsAction(Action.MouseRight))
+            var hovered = RightClickHandler.Hovered;
+            if (hovered != null && hovered.isActiveAndEnabled && !e.Consumed && e.IsAction(Action.MouseRight))
                 e.TryConsume(Action.MouseRight);
         }
     }
