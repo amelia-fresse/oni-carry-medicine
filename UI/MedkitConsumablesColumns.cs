@@ -544,26 +544,56 @@ namespace PersonalMedkit
     {
         private const string Scroller = "consumableScroller";
 
+        // TableRow.GetScroller/GetScrollerBorder index a dictionary directly and throw for rows
+        // without that scroller or border (e.g. the header), so read the dictionaries safely.
+        private static readonly AccessTools.FieldRef<TableRow, Dictionary<string, GameObject>> Scrollers =
+            AccessTools.FieldRefAccess<TableRow, Dictionary<string, GameObject>>("scrollers");
+        private static readonly AccessTools.FieldRef<TableRow, Dictionary<string, GameObject>> Borders =
+            AccessTools.FieldRefAccess<TableRow, Dictionary<string, GameObject>>("scrollerBorders");
+
+        private static bool failed;
+
         public static void Postfix(ConsumablesTableScreen __instance)
         {
-            foreach (var row in __instance.rows)
+            if (failed)
+                return;
+            try
             {
-                var content = row.GetScroller(Scroller);
-                var scrollRect = content != null ? content.transform.parent.GetComponent<ScrollRect>() : null;
-                if (scrollRect == null || scrollRect.horizontal)
-                    continue;
-                var viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
-                var contentRect = content.GetComponent<RectTransform>();
-                float needed = Mathf.Max(contentRect.rect.width, LayoutUtility.GetPreferredWidth(contentRect));
-                if (viewport.rect.width <= 0f || needed <= viewport.rect.width + 1f)
-                    continue;
-                scrollRect.enabled = true;
-                scrollRect.horizontal = true;
-                if (scrollRect.horizontalScrollbar != null)
-                    scrollRect.horizontalScrollbar.gameObject.SetActive(true);
-                var border = row.GetScrollerBorder(Scroller);
-                if (border != null)
-                    border.gameObject.SetActive(true);
+                foreach (var row in __instance.rows)
+                    EnableIfOverflowing(row);
+            }
+            catch (Exception e)
+            {
+                // Never break the vanilla screen; at worst the medkit columns need the vanilla scrollbar.
+                failed = true;
+                Log.Warn("Disabled Consumables scroll fix after an error: " + e);
+            }
+        }
+
+        private static void EnableIfOverflowing(TableRow row)
+        {
+            if (row == null)
+                return;
+            var scrollers = Scrollers(row);
+            if (scrollers == null || !scrollers.TryGetValue(Scroller, out var content) || content == null)
+                return;
+            var scrollRect = content.transform.parent != null ? content.transform.parent.GetComponent<ScrollRect>() : null;
+            if (scrollRect == null || scrollRect.horizontal)
+                return;
+            var viewport = scrollRect.viewport != null ? scrollRect.viewport : (RectTransform)scrollRect.transform;
+            var contentRect = content.GetComponent<RectTransform>();
+            float needed = Mathf.Max(contentRect.rect.width, LayoutUtility.GetPreferredWidth(contentRect));
+            if (viewport.rect.width <= 0f || needed <= viewport.rect.width + 1f)
+                return;
+            scrollRect.enabled = true;
+            scrollRect.horizontal = true;
+            // Same as vanilla refresh_scrollers: the scrollbar and border go together.
+            if (scrollRect.horizontalScrollbar != null)
+            {
+                scrollRect.horizontalScrollbar.gameObject.SetActive(true);
+                var borders = Borders(row);
+                if (borders != null && borders.TryGetValue(Scroller, out var border) && border != null)
+                    border.SetActive(true);
             }
         }
     }
