@@ -1,0 +1,51 @@
+Duplicants carry a small personal medkit, take their medicine on the spot when they need it, and refill it from colony stocks during Downtime.
+
+No more walking back across the asteroid with food poisoning to find a Curative Tablet, and crews on another planetoid can bring their own Rad Pills.
+
+[h2]How it works[/h2]
+[list]
+[*][b]Carrying[/b]: each Duplicant has a private medkit. Other Duplicants never take from it and haulers ignore it.
+[*][b]Taking[/b]: when a Duplicant needs a medicine they carry, they take it where they stand, with the same animation and effect as the base game. They no longer walk to medicine lying around the base when the same medicine is in their medkit.
+[*][b]Restocking[/b]: during Downtime, a Duplicant whose medkit is below its targets fetches what is missing from the closest reachable stack, then goes back to relaxing. Eating and other personal needs come first. Restocking can also be allowed at any time, per Duplicant.
+[*][b]Excess[/b]: if a quantity is lowered or a medicine is forbidden, the extra is dropped at the next Downtime and hauled back to storage as usual.
+[/list]
+
+[h2]Settings: Consumables screen[/h2]
+Everything is set in game on the [b]Consumables screen[/b], next to the base game's permission checkboxes, and saved with each save file. There is no mod options window.
+[list]
+[*][b]Kit columns[/b] (medicine icon with a medkit badge): how many units each Duplicant carries, 0 to 10. [b]Left-click[/b] adds one, [b]right-click[/b] removes one.
+[*][b]Downtime column[/b] (open medkit icon): checked means the Duplicant restocks only during Downtime; unchecked means whenever their medkit runs short.
+[*]As with the base game's columns, the [b]header[/b] changes every Duplicant at once, the [b]Default[/b] row sets what newly printed Duplicants start with, and each other row is one Duplicant.
+[*]Forbidding a medicine with the base game's checkbox also stops the Duplicant carrying it.
+[/list]
+Nothing is carried until you set a quantity: everything starts at 0.
+
+[h2]What can be carried[/h2]
+Only medicine Duplicants take by themselves: Curative Tablets, Allergy Medication, Vitamin Chews, Immuno Boosters and Rad Pills (Spaced Out). Medical Packs and Serum Vials are given out at doctor stations, so they are not carried. Self-administered medicine added by other mods is picked up automatically.
+
+Boosters are taken again as soon as their effect wears off, so a carried booster keeps its effect up permanently and uses stock faster.
+
+[h2]Rockets, death and saves[/h2]
+[list]
+[*][b]Rockets[/b]: Duplicants keep their medkit in rocket interiors and when stored in a Command Capsule or a drop module, and restock from whatever world they are on.
+[*][b]Death[/b]: a Duplicant who dies drops their medkit at the body.
+[*][b]Adding the mod[/b] to an existing save is safe: nothing changes until you set quantities.
+[*][b]Removing the mod[/b]: medicine still in medkits is lost. To keep it, first right-click each Kit header down to 0, let Duplicants drop their medkits at their next Downtime, then save.
+[/list]
+
+[h2]Compatibility[/h2]
+[list]
+[*]Base game and all DLCs (Spaced Out, The Bionic Booster Pack and others). Bionic Duplicants get a medkit too.
+[*]Works with the current game version (U60, build 766861) and later.
+[*][url=https://github.com/amelia-fresse/oni-better-rad-pill]Better Rad Pill[/url]: carried Rad Pills follow its rad threshold.
+[*]Other mods that add conditions to taking medicine are not consulted for carried medicine.
+[/list]
+
+[h2]Translations[/h2]
+English, Simplified Chinese, Korean and Russian (using the game's official terms), plus French, German, Spanish, Brazilian Portuguese, Polish and Japanese. Corrections and new languages are welcome on GitHub.
+
+[h2]Status[/h2]
+This is an early version. Please back up your save and report problems on GitHub.
+
+[h2]Source & bug reports[/h2]
+[url=https://github.com/amelia-fresse/oni-carry-medicine]github.com/amelia-fresse/oni-carry-medicine[/url]

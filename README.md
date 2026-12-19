@@ -74,7 +74,7 @@ These follow the game's own mechanisms and are designed to work this way:
 
 - Meant for the base game and all DLCs. Bionic Duplicants get a medkit too, and use whatever
   medicine the base game lets them take.
-- [Better Rad Pill](https://github.com/amelia-fresse/betterradpill): carried Rad Pills follow its
+- [Better Rad Pill](https://github.com/amelia-fresse/oni-better-rad-pill): carried Rad Pills follow its
   rad threshold.
 - Other mods that add conditions to taking medicine via `TakeMedicineChore` preconditions are
   **not** consulted for carried medicine.
