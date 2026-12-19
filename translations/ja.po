@@ -43,10 +43,6 @@ msgctxt "PersonalMedkit.STRINGS.DUPLICANTS.STATUSITEMS.CARRYING.TOOLTIP"
 msgid "This Duplicant carries {Contents} and takes it on the spot when needed"
 msgstr "このデュプリカントは {Contents} を持ち歩き、必要な時にその場で使用します"
 
-msgctxt "PersonalMedkit.STRINGS.UI.CONSUMABLES.HEADER_LABEL"
-msgid "Kit {0}"
-msgstr "キット {0}"
-
 msgctxt "PersonalMedkit.STRINGS.UI.CONSUMABLES.MIXED"
 msgid "~"
 msgstr "~"

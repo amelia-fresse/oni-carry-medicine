@@ -40,7 +40,6 @@ namespace PersonalMedkit
         {
             public static class CONSUMABLES
             {
-                public static LocString HEADER_LABEL = "Kit {0}";
                 public static LocString MIXED = "~";
                 public static LocString CLICK_HINT = "Left-click: carry one more\nRight-click: carry one fewer";
                 public static LocString COUNT_HEADER_TOOLTIP = "How many {0} each Duplicant keeps in their personal medkit (up to {1}).\nClicking here changes every Duplicant at once.";

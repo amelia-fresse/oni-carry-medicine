@@ -91,15 +91,21 @@ namespace PersonalMedkit
 
         public override GameObject GetDefaultWidget(GameObject parent) => Decorate(base.GetDefaultWidget(parent));
 
+        /// <summary>Where the header count goes; the medkit badge takes the bottom-right corner.</summary>
+        protected virtual TMPro.TextAlignmentOptions HeaderLabelAlignment => TMPro.TextAlignmentOptions.Bottom;
+
         public override GameObject GetHeaderWidget(GameObject parent)
         {
             var widget = base.GetHeaderWidget(parent);
             var refs = widget.GetComponent<HierarchyReferences>();
             var toggle = refs != null && refs.HasReference("Toggle") ? (refs.GetReference("Toggle") as MultiToggle)?.gameObject : null;
             AddRightClick(toggle != null ? toggle : widget, widget);
-            AddLabel(widget, TMPro.TextAlignmentOptions.Bottom);
+            DecorateHeader(widget);
+            AddLabel(widget, HeaderLabelAlignment);
             return widget;
         }
+
+        protected virtual void DecorateHeader(GameObject widget) { }
 
         private GameObject Decorate(GameObject widget)
         {
@@ -226,6 +232,30 @@ namespace PersonalMedkit
 
         private string MedicineName => consumable_info.ConsumableName;
 
+        protected override TMPro.TextAlignmentOptions HeaderLabelAlignment => TMPro.TextAlignmentOptions.BottomLeft;
+
+        /// <summary>Medkit badge over the bottom-right of the medicine portrait.</summary>
+        protected override void DecorateHeader(GameObject widget)
+        {
+            var portrait = PortraitOf(widget);
+            var sprite = MedkitSprites.Badge;
+            if (portrait == null || sprite == null)
+                return;
+            var go = new GameObject("MedkitBadge", typeof(RectTransform));
+            go.layer = widget.layer;
+            go.transform.SetParent(portrait.transform, false);
+            go.AddComponent<LayoutElement>().ignoreLayout = true;
+            var rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = new Vector2(0.5f, 0f);
+            rect.anchorMax = new Vector2(1f, 0.5f);
+            rect.offsetMin = new Vector2(2f, -2f);
+            rect.offsetMax = new Vector2(2f, -2f);
+            var image = go.AddComponent<Image>();
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+        }
+
         private static bool IsPermitted(IAssignableIdentity identity, Tag tag)
         {
             if (identity is MinionIdentity minion)
@@ -279,8 +309,7 @@ namespace PersonalMedkit
                         image.material = inStock ? widgets.DefaultUIMaterial : widgets.DesaturatedUIMaterial;
                     }
                     int shared = SharedTarget();
-                    SetText(widget, string.Format(Tr(STRINGS.UI.CONSUMABLES.HEADER_LABEL),
-                        shared >= 0 ? shared.ToString() : Tr(STRINGS.UI.CONSUMABLES.MIXED)));
+                    SetText(widget, shared >= 0 ? shared.ToString() : Tr(STRINGS.UI.CONSUMABLES.MIXED));
                     break;
                 }
                 case TableRow.RowType.Default:
@@ -392,7 +421,10 @@ namespace PersonalMedkit
                     var image = PortraitOf(widget);
                     if (image != null)
                     {
-                        foreach (var name in SpriteNames)
+                        var custom = MedkitSprites.Restock;
+                        if (custom != null)
+                            image.sprite = custom;
+                        else foreach (var name in SpriteNames)
                         {
                             var sprite = Assets.GetSprite(name);
                             if (sprite == null)
